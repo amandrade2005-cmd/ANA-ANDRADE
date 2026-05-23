@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Andrade | Asistente Administrativo en Formación</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        /* Custom scrollbar for premium look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="h-9 w-9 rounded-lg bg-gradient-to-tr from-brand-600 to-sky-400 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-brand-500/20">
+                    AA
+                </div>
+                <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-brand-600 to-sky-500 bg-clip-text text-transparent dark:from-brand-200 dark:to-sky-300">Ana Andrade</span>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#perfil" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Sobre Mí</a>
+                <a href="#competencias" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Competencias</a>
+                <a href="#simulador" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Simulador de Tareas</a>
+                <a href="#contacto" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contacto</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <!-- Dark Mode Toggle Button -->
+                <button id="themeToggle" aria-label="Cambiar tema" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-all">
+                    <!-- Sun Icon -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg id="moonIcon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+                <a href="#contacto" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 active:scale-95 transition-all shadow-lg shadow-brand-500/10">
+                    Contratar Práctica
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 md:py-24 lg:py-32">
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 pointer-events-none opacity-40">
+            <div class="absolute top-10 left-10 w-72 h-72 bg-brand-200 dark:bg-brand-900/30 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-80 h-80 bg-sky-200 dark:bg-sky-900/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300 border border-brand-200/50 dark:border-brand-800/50 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Disponible para Prácticas / Empleo Inicial
+            </span>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6">
+                Hola, soy <span class="bg-gradient-to-r from-brand-600 to-sky-500 bg-clip-text text-transparent dark:from-brand-400 dark:to-sky-300">Ana Andrade</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl font-medium text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Estudiante de segundo semestre en <strong class="text-slate-900 dark:text-white font-semibold">Asistencia Administrativa</strong>. Comprometida, con rápido entendimiento y preparada para aportar valor organizativo a tu equipo.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#simulador" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-semibold bg-brand-600 text-white hover:bg-brand-700 active:scale-[0.98] transition-all shadow-lg shadow-brand-500/20">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Probar simulador de tareas
+                </a>
+                <button onclick="copiarPerfil()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 active:scale-[0.98] transition-all shadow-sm">
+                    <svg class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                    <span id="copyBtnText">Copiar Perfil Profesional</span>
+                </button>
+            </div>
+            
+            <!-- Toast Feedback Notification -->
+            <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out flex items-center gap-2 bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-xl">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span id="toastMsg" class="text-sm font-medium">¡Copiado con éxito!</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="perfil" class="py-16 bg-white dark:bg-slate-800/50 border-y border-slate-100 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Info Left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Presentación Profesional
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                        Actualmente tengo 20 años y estoy encauzando mis capacidades hacia la excelencia administrativa. Mi formación como Asistente Administrativo combina teoría moderna y un fuerte compromiso con los estándares de organización de primer nivel.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                            <span class="block text-2xl font-bold text-brand-600 dark:text-brand-400">20</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">Años de Edad</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                            <span class="block text-2xl font-bold text-brand-600 dark:text-brand-400">2°</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">Semestre en Curso</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Right -->
+                <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-850 p-6 sm:p-8 rounded-2xl border border-slate-100 dark:border-slate-800/50 relative">
+                    <div class="absolute -top-3 left-6 px-3 py-1 bg-brand-600 text-white text-xs font-bold rounded-full uppercase tracking-widest">
+                        Resumen Oficial
+                    </div>
+                    <blockquote class="text-slate-700 dark:text-slate-200 text-lg italic leading-relaxed mb-6">
+                        "Soy Ana Andrade, una profesional en formación... Me distingo por mi alto sentido de la responsabilidad, reflejado en el cumplimiento riguroso de mis compromisos académicos, y por una notable agilidad para comprender e integrar nuevos conocimientos y procesos."
+                    </blockquote>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Este resumen destaca la disposición de Ana para respaldar la gestión diaria aportando orden, proactividad y una curva de aprendizaje sumamente veloz.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competencies & Skills Section -->
+    <section id="competencias" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">Competencias Administrativas Fundamentales</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-lg">
+                    Habilidades clave en proceso de fortalecimiento constante durante la formación académica.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Competency Card 1 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-850 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex gap-4">
+                    <div class="flex-shrink-0 h-12 w-12 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Organización Eficiente</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Capacidad para estructurar agendas, clasificar prioridades de trabajo y planificar tareas semanales garantizando un flujo laboral ordenado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Competency Card 2 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-850 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex gap-4">
+                    <div class="flex-shrink-0 h-12 w-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Comunicación Corporativa</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Redacción de comunicados internos, correspondencia profesional y manejo de flujos informativos de forma respetuosa y asertiva.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Competency Card 3 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-850 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex gap-4">
+                    <div class="flex-shrink-0 h-12 w-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Gestión Documental</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Conocimiento de metodologías de archivo digital y físico, control de registros y resguardo de información institucional confidencial.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Competency Card 4 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-850 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex gap-4">
+                    <div class="flex-shrink-0 h-12 w-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Atención al Cliente</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Excelente trato interpersonal, empatía y resolución eficaz de requerimientos tanto presenciales como telefónicos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tasks Simulator Section -->
+    <section id="simulador" class="py-20 bg-slate-100 dark:bg-slate-850 border-y border-slate-200/50 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-widest block mb-2">Interactúa y comprueba</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-4">Simulador de Desempeño</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+                    Selecciona un escenario de oficina para evaluar de qué manera el rápido entendimiento y el enfoque metódico de Ana resolverían el problema con éxito.
+                </p>
+            </div>
+
+            <!-- Simulator Box Container -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-200/50 dark:border-slate-700/50">
+                <!-- Nav / Buttons -->
+                <div class="flex border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-2 overflow-x-auto gap-1">
+                    <button onclick="switchScenario('agenda')" id="btn-agenda" class="scenario-btn flex-1 min-w-[150px] py-3 px-4 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-2 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm">
+                        📅 Agenda Saturada
+                    </button>
+                    <button onclick="switchScenario('archivo')" id="btn-archivo" class="scenario-btn flex-1 min-w-[150px] py-3 px-4 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                        📁 Archivo Desordenado
+                    </button>
+                    <button onclick="switchScenario('cliente')" id="btn-cliente" class="scenario-btn flex-1 min-w-[150px] py-3 px-4 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                        ☎️ Cliente Exigente
+                    </button>
+                </div>
+
+                <!-- Scenario Content Box -->
+                <div class="p-6 sm:p-8 space-y-6 min-h-[340px] flex flex-col justify-between">
+                    <!-- Dynamic Header & Description -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span id="scenarioTag" class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-400 border border-amber-200/30">Dificultad Alta</span>
+                            <span class="text-slate-400 text-xs">Escenario Común de Oficina</span>
+                        </div>
+                        <h3 id="scenarioTitle" class="text-xl font-bold text-slate-900 dark:text-white mb-2">El Reto de la Agenda Saturada</h3>
+                        <p id="scenarioDesc" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                            El Director de la oficina tiene tres reuniones críticas que coinciden en el horario debido a un error de asignación de zonas. El cliente clave ya viene en camino. ¿Cómo actúa Ana?
+                        </p>
+                    </div>
+
+                    <!-- Steps Timeline -->
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold uppercase text-slate-400 tracking-wider">Plan de Acción (Paso a Paso):</h4>
+                        <div id="stepsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Dynamic Steps Card 1 -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80">
+                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 text-xs font-bold mb-2">1</span>
+                                <p id="step1Text" class="text-xs text-slate-600 dark:text-slate-300 leading-normal">
+                                    Identifica prioridades, separando al cliente de mayor urgencia comercial para atención directa presencial.
+                                </p>
+                            </div>
+                            <!-- Dynamic Steps Card 2 -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80">
+                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 text-xs font-bold mb-2">2</span>
+                                <p id="step2Text" class="text-xs text-slate-600 dark:text-slate-300 leading-normal">
+                                    Contacta con tacto a los otros participantes para reprogramar o delegar a un consultor alterno de inmediato.
+                                </p>
+                            </div>
+                            <!-- Dynamic Steps Card 3 -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80">
+                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-2">3</span>
+                                <p id="step3Text" class="text-xs text-slate-600 dark:text-slate-300 leading-normal">
+                                    Prepara la sala y la información requerida asegurando que el Director disponga de todo listo al iniciar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Strength Focus -->
+                    <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Fortaleza aplicada:</span>
+                            <span id="strengthBadge" class="px-2 py-0.5 rounded text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">Rápido entendimiento de prioridades</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Resultado: Cero retrasos, organización impecable
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Action Section -->
+    <section id="contacto" class="py-20 bg-white dark:bg-slate-900 transition-colors flex-grow">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <!-- Info Left -->
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">Iniciemos un Proyecto Juntos</h2>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                        ¿Buscas una practicante o asistente administrativa con excelente actitud, metódica y lista para aprender ágilmente? Ponte en contacto directamente para discutir oportunidades de práctica o vacantes.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                            <div class="h-10 w-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400">
+                                📍
+                            </div>
+                            <div>
+                                <strong class="block text-slate-900 dark:text-white font-semibold">Ubicación</strong>
+                                Colombia, Disponible para trabajo presencial o remoto.
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                            <div class="h-10 w-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400">
+                                🎓
+                            </div>
+                            <div>
+                                <strong class="block text-slate-900 dark:text-white font-semibold">Estudios</strong>
+                                Asistencia Administrativa (2° Semestre)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Right -->
+                <div class="bg-slate-50 dark:bg-slate-800/50 p-6 sm:p-8 rounded-2xl border border-slate-100 dark:border-slate-800/50 shadow-sm">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="nombre" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Nombre / Empresa</label>
+                            <input type="text" id="nombre" required placeholder="Ej. Juan Pérez - Constructora Alfa" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Correo Electrónico</label>
+                            <input type="email" id="email" required placeholder="correo@empresa.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Propuesta o Mensaje</label>
+                            <textarea id="mensaje" required rows="4" placeholder="Cuéntame sobre la vacante o tu propuesta de prácticas..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl text-sm font-bold bg-brand-600 text-white hover:bg-brand-700 active:scale-[0.98] transition-all shadow-md shadow-brand-500/10">
+                            Enviar Mensaje de Contacto
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-850 bg-white dark:bg-slate-900 py-8 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div>
+                &copy; 2026 Ana Andrade. Todos los derechos reservados.
+            </div>
+            <div class="flex gap-4">
+                <span>Asistente Administrativo en Formación</span>
+                <span>•</span>
+                <span>Portafolio Profesional</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        // Check user preferences or local storage
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+
+        // Copy Profile Feature using system recommended execCommand fallback
+        function copiarPerfil() {
+            const perfilTexto = `Soy Ana Andrade, una profesional en formación de 20 años, actualmente cursando el segundo semestre del programa de Asistencia Administrativa. Me distingo por mi alto sentido de la responsabilidad, reflejado en el cumplimiento riguroso de mis compromisos académicos, y por una notable agilidad para comprender e integrar nuevos conocimientos y procesos. Mi objetivo es proporcionar un apoyo administrativo estructurado, confiable y eficaz. Actualmente, busco oportunidades de práctica o empleo inicial en el área administrativa.`;
+            
+            // Text area fallback approach
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = perfilTexto;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast("¡Perfil copiado al portapapeles!");
+                    const copyBtnText = document.getElementById('copyBtnText');
+                    copyBtnText.textContent = "✓ ¡Copiado con éxito!";
+                    setTimeout(() => {
+                        copyBtnText.textContent = "Copiar Perfil Profesional";
+                    }, 3000);
+                } else {
+                    showToast("Error al copiar texto", "red");
+                }
+            } catch (err) {
+                showToast("No se pudo copiar de forma automática", "red");
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Toast helper
+        function showToast(message, type = "green") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            
+            toastMsg.textContent = message;
+            
+            // Adjust toast color based on success/error
+            if(type === "red") {
+                toast.classList.replace('bg-emerald-600', 'bg-red-600');
+            } else {
+                toast.classList.replace('bg-red-600', 'bg-emerald-600');
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Scenario Data for Simulator
+        const scenarios = {
+            agenda: {
+                title: "El Reto de la Agenda Saturada",
+                desc: "El Director de la oficina tiene tres reuniones críticas que coinciden en el horario debido a un error de asignación de zonas. El cliente clave ya viene en camino. ¿Cómo actúa Ana?",
+                badge: "Dificultad Alta",
+                steps: [
+                    "Identifica prioridades, separando al cliente de mayor urgencia comercial para atención directa presencial.",
+                    "Contacta con tacto a los otros participantes para reprogramar o delegar a un consultor alterno de inmediato.",
+                    "Prepara la sala y la información requerida asegurando que el Director disponga de todo listo al iniciar."
+                ],
+                strength: "Rápido entendimiento de prioridades",
+                result: "Resultado: Cero retrasos, organización impecable"
+            },
+            archivo: {
+                title: "Optimización de Archivos Físicos/Digitales",
+                desc: "Se ha acumulado correspondencia y registros de clientes de los últimos tres meses sin catalogar. El equipo comercial necesita buscar contratos rápidamente de manera diaria.",
+                badge: "Metódica y Organizada",
+                steps: [
+                    "Establece un sistema de codificación alfabético y cronológico claro (compatible con el estándar de la empresa).",
+                    "Crea una hoja de control digital compartida con accesos directos e hipervínculos a carpetas seguras.",
+                    "Capacita brevemente al equipo sobre el nuevo flujo de archivo para evitar desórdenes futuros."
+                ],
+                strength: "Metodología y orden estructurado",
+                result: "Resultado: Búsquedas de contratos en menos de 1 minuto"
+            },
+            cliente: {
+                title: "Atención a Cliente Altamente Exigente",
+                desc: "Un cliente molesto se comunica solicitando una solución inmediata a un error de facturación del mes anterior, demandando hablar con la gerencia en tono alterado.",
+                badge: "Asertividad y Empatía",
+                steps: [
+                    "Escucha de forma activa y empática sin interrumpir, validando la molestia legítima del cliente.",
+                    "Analiza de forma ultra-rápida el registro del sistema de facturación para detectar el origen de la discrepancia.",
+                    "Presenta una solución clara o canaliza el caso ya estructurado al área contable, reduciendo los tiempos de respuesta del gerente."
+                ],
+                strength: "Comunicación asertiva y resolución rápida",
+                result: "Resultado: Cliente satisfecho con la agilidad brindada"
+            }
+        };
+
+        // Switch Simulator Scenarios
+        function switchScenario(scenarioKey) {
+            // Update buttons styling
+            const buttons = document.querySelectorAll('.scenario-btn');
+            buttons.forEach(btn => {
+                btn.className = "scenario-btn flex-1 min-w-[150px] py-3 px-4 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200";
+            });
+
+            const activeBtn = document.getElementById(`btn-${scenarioKey}`);
+            activeBtn.className = "scenario-btn flex-1 min-w-[150px] py-3 px-4 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-2 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm";
+
+            // Update content data
+            const data = scenarios[scenarioKey];
+            document.getElementById('scenarioTitle').textContent = data.title;
+            document.getElementById('scenarioDesc').textContent = data.desc;
+            document.getElementById('scenarioTag').textContent = data.badge;
+            document.getElementById('step1Text').textContent = data.steps[0];
+            document.getElementById('step2Text').textContent = data.steps[1];
+            document.getElementById('step3Text').textContent = data.steps[2];
+            document.getElementById('strengthBadge').textContent = data.strength;
+        }
+
+        // Contact Form Submission Simulation
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            showToast(`¡Gracias, ${nombre}! Mensaje enviado correctamente.`);
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+</html>
